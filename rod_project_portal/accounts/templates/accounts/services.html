@@ -8,11 +8,9 @@
     <h3 class="mb-3 text-primary">VPN</h3>
 
     {% for vpn_item in user_vpns %}
-    <div class="card mb-3 bg-body-tertiary">
-        <div class="card-body">
-
+    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
             <strong class="fs-5">{{ vpn_item.vpn.name }}</strong>
-            <table class="table table-sm table-borderless mt-2 mb-0">
+            <table class="table table-sm table-borderless mt-2 mb-0 border-0 rounded-4">
                 <tbody>
 
                 {% if vpn_item.vpn.qr %}
@@ -131,13 +129,11 @@
 
                 </tbody>
             </table>
-        </div>
     </div>
     {% endfor %}
 
     {% for vpn in available_vpns %}
-    <div class="card mb-3 bg-body-tertiary">
-        <div class="card-body">
+    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
 
             <strong class="fs-5">{{ vpn.name }}</strong>
             <form method="post" action="{% url 'accounts:create_ticket' %}">
@@ -167,7 +163,6 @@
                 </tbody>
             </table>
 
-        </div>
     </div>
     {% endfor %}
 
@@ -175,8 +170,7 @@
     <h3 class="mb-3 text-primary">Proxy</h3>
 
     {% for proxy_item in user_proxies %}
-    <div class="card mb-3 bg-body-tertiary">
-        <div class="card-body">
+    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
             <strong class="fs-5">{{ proxy_item.proxy.name }}</strong>
             <table class="table table-sm table-borderless mt-2 mb-0">
                 <tbody>
@@ -280,13 +274,11 @@
 
                 </tbody>
             </table>
-        </div>
     </div>
     {% endfor %}
 
     {% for proxy in available_proxies %}
-    <div class="card mb-3 bg-body-tertiary">
-        <div class="card-body">
+    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
             <strong class="fs-5">{{ proxy.name }}</strong>
 
             <form method="post" action="{% url 'accounts:create_ticket' %}">
@@ -316,7 +308,6 @@
 
                 </tbody>
             </table>
-        </div>
     </div>
     {% endfor %}
 

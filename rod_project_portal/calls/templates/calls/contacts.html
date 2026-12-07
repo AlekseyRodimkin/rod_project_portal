@@ -166,10 +166,11 @@
                                 {% endif %}
                             </span>
 
-                                <!-- Правая часть: Timestamp -->
-                            <span class="text-muted" style="font-size: 0.75rem;">
-                                {{ call.formatted_time }}
-                            </span>
+                                <!-- Правая часть: время и длительность -->
+                            <div class="text-muted text-end lh-sm" style="font-size: 0.75rem; min-width: 3.5rem;">
+                                <div>{{ call.formatted_time }}</div>
+                                <div>{{ call.formatted_duration|default:"&nbsp;" }}</div>
+                            </div>
 
                         </div>
                     </div>

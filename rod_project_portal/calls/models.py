@@ -128,6 +128,26 @@ class CallHistory(models.Model):
         callee_name = self.callee.username if self.callee else "Неизвестно"
         return f"Звонок: {caller_name} ➔ {callee_name} ({self.get_status_display()})"
 
+    @property
+    def duration_seconds(self):
+        """Возвращает длительность звонка в секундах только для завершённых звонков с end_time"""
+        if self.status != self.CallStatus.COMPLETED or not self.end_time:
+            return None
+        seconds = int((self.end_time - self.start_time).total_seconds())
+        return max(0, seconds)
+
+    @property
+    def formatted_duration(self):
+        """Форматирует длительность в MM:SS или H:MM:SS для вывода в шаблоне"""
+        total = self.duration_seconds
+        if total is None:
+            return None
+        minutes, seconds = divmod(total, 60)
+        hours, minutes = divmod(minutes, 60)
+        if hours:
+            return f"{hours}:{minutes:02d}:{seconds:02d}"
+        return f"{minutes}:{seconds:02d}"
+
 
 class PushSubscription(models.Model):
     """Модель подписок для уведомлений"""
