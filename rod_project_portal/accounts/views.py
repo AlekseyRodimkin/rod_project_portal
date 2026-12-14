@@ -40,8 +40,8 @@ class AppLogoutView(LoginRequiredMixin, LogoutView):
     next_page = reverse_lazy("accounts:login")
 
 
-class Main(LoginRequiredMixin, TemplateView):
-    template_name = "accounts/main.html"
+# class Main(LoginRequiredMixin, TemplateView):
+#     template_name = "accounts/main.html"
 
 
 class ServicesView(LoginRequiredMixin, TemplateView):

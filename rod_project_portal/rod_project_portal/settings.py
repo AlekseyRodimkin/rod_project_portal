@@ -139,7 +139,7 @@ STATICFILES_DIRS = [
     # BASE_DIR / 'rod_project_portal/static',
 ]
 
-LOGIN_REDIRECT_URL = reverse_lazy("accounts:main")
+LOGIN_REDIRECT_URL = reverse_lazy("calls:contacts")
 LOGIN_URL = "accounts:login"
 
 # Хранение сессии 30 дней

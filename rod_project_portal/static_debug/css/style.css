@@ -1,11 +1,12 @@
 /* main.html */
-.transition-hover {
+/* .transition-hover {
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 .transition-hover:hover {
     transform: translateY(-4px);
     box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
 }
+*/
 
 
 /* call.html */
@@ -144,3 +145,30 @@ body:has(.call-screen) {
     padding: 0 !important;
     margin: 0 !important;
 }
+
+/* Нижнее меню: фиксированной ширины, поверх страницы */
+.bottom-nav {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 1040;
+    width: 300px;                       /* одинаковая ширина на любом устройстве */
+    display: flex; gap: 4px; padding: 6px;
+    border-radius: 999px;
+    background: rgba(var(--bs-body-bg-rgb), .85);
+    border: 1px solid var(--bs-border-color);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .25);
+}
+.bottom-nav__item {
+    flex: 1 1 0;                        /* три равные части */
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 8px 0; border-radius: 999px;
+    font-size: .7rem; font-weight: 600;
+    color: var(--bs-secondary-color); text-decoration: none;
+}
+.bottom-nav__item.active {
+    background: rgba(0, 0, 0, .35);   /* тёмный овал */
+    color: var(--bs-primary);         /* синие иконка и подпись */
+}
+/* Чтобы меню не закрывало конец страницы */
+body:has(.bottom-nav) { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }

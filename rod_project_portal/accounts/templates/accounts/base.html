@@ -32,7 +32,7 @@
         <div class="d-flex align-items-center justify-content-between py-2 gap-2">
 
             <div class="d-flex align-items-center text-truncate">
-                <a href="{% url 'accounts:main' %}"
+                <a href="{% url 'calls:contacts' %}"
                    class="d-inline-flex link-body-emphasis text-decoration-none fs-6 fs-md-4 text-nowrap text-reset">
                     Rod-Project<span class="ms-1 fw-bold">Portal</span>
                 </a>
@@ -219,6 +219,10 @@
     </div>
 </div>
 {% endif %}
+
+{% block bottom_nav %}
+{% if user.is_authenticated %}{% include 'accounts/bottom_nav.html' %}{% endif %}
+{% endblock %}
 
 <script src="/static/js/notification.js"></script>
 {% block scripts %}
