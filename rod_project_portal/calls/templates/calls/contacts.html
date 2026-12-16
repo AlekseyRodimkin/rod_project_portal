@@ -99,7 +99,7 @@
                         <div class="d-flex gap-3">
                             <!-- Кнопка аудио звонка, перенаправляющая на страницу звонка с конкретной комнатой -->
                             <a href="{% url 'calls:call_room' room_name=item.room_name %}?mode=audio"
-                               class="btn btn-success rounded-circle d-flex align-items-center justify-content-center p-0"
+                               class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center p-0"
                                style="width: 38px; height: 38px; min-width: 38px; min-height: 38px;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                                      class="bi bi-telephone" viewBox="0 0 16 16">
@@ -108,7 +108,7 @@
                             </a>
                             <!-- Кнопка видео звонка, перенаправляющая на страницу звонка с конкретной комнатой -->
                             <a href="{% url 'calls:call_room' room_name=item.room_name %}"
-                               class="btn btn-success rounded-circle d-flex align-items-center justify-content-center p-0"
+                               class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center p-0"
                                style="width: 38px; height: 38px; min-width: 38px; min-height: 38px;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                                      class="bi bi-camera-video" viewBox="0 0 16 16">

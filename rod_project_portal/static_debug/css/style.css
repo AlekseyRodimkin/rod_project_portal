@@ -32,16 +32,27 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
 }
 
-/* Светлый фон */
+/* Светлый фон с картинкой
 [data-bs-theme="light"] .call-backdrop {
     background: url('../img/call_bg_light.jpg') center / cover no-repeat,
                 linear-gradient(160deg, #e2e8f0, #f8fafc);
 }
 
-/* Темный фон */
+/* Темный фон с картинкой
 [data-bs-theme="dark"] .call-backdrop {
     background: url('../img/call_bg_dark.jpg') center / cover no-repeat,
                 linear-gradient(160deg, #1b1530, #0d0d12);
+}
+*/
+
+/* Светлая тема: бело-синий градиент */
+[data-bs-theme="light"] .call-backdrop {
+    background: linear-gradient(160deg, #ffffff 0%, #dbeafe 50%, #93c5fd 100%);
+}
+
+/* Тёмная тема: чёрно-синий градиент */
+[data-bs-theme="dark"] .call-backdrop {
+    background: linear-gradient(160deg, #000000 0%, #0a1a3a 55%, #12347a 100%);
 }
 
 /* Базовые стили */
@@ -170,5 +181,11 @@ body:has(.call-screen) {
     background: rgba(0, 0, 0, .35);   /* тёмный овал */
     color: var(--bs-primary);         /* синие иконка и подпись */
 }
+
+[data-bs-theme="light"] .bottom-nav__item.active {
+    background: rgba(0, 0, 0, .05);   /* светлый овал */
+    color: var(--bs-primary);
+}
+
 /* Чтобы меню не закрывало конец страницы */
 body:has(.bottom-nav) { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }

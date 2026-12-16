@@ -1,6 +1,6 @@
 (function () {
-    var LIGHT_FROM = 19;   // светлая тема с 19:00
-    var LIGHT_TO = 8;      // и до 08:00
+    var LIGHT_FROM = 19;
+    var LIGHT_TO = 8;
 
     function applyTheme() {
         var hour = new Date().getHours();   // локальное время пользователя

@@ -22,6 +22,8 @@ const CONTACTS_URL = ($('room') && $('room').dataset.contactsUrl) || '/portal/co
 const TURN_URL = ($('room') && $('room').dataset.turnUrl) || '/portal/calls/turn/';
 const AUDIO_ONLY = new URLSearchParams(window.location.search).get('mode') === 'audio'; // Режим звонка: ?mode=audio — только звук, камера не запрашивается и не включается
 const ringback = new Audio('/static/sounds/ringback.mp3');
+const answerSound = new Audio('/static/sounds/answer.mp3');   // короткий щелчок/сигнал
+
 ringback.loop = true;
 
 let ringbackWanted = false;   // нужны ли сейчас гудки
@@ -59,6 +61,11 @@ function stopRingback() {
   ringbackWanted = false;   // чтобы отложенная попытка не включила звук после ответа
   ringback.pause();
   ringback.currentTime = 0;
+}
+
+function playAnswerSound() {
+  answerSound.currentTime = 0;
+  answerSound.play().catch(() => {});   // если браузер запретил, просто пропускаем
 }
 
 // Создание нового WebRTC-соединения
@@ -165,12 +172,13 @@ function autoJoinRoom() { // Автоматический вход в комна
     const msg = JSON.parse(ev.data);
     if (msg.type === 'waiting') {
       // Мы первые в комнате — ждём второго участника
-      status('Вызов...');
+      status('Вызов');
       startRingback();
     } else if (msg.type === 'peer-joined') {
       // Вошёл второй участник — мы становимся инициатором звонка: создаём соединение и отправляем ему offer
       stopRingback();
-      status('Звоним...');
+      playAnswerSound();          // собеседник ответил
+      status('Соединение');
       queue = queue.then(async () => {
         createPeer();
         const offer = await pc.createOffer();
@@ -345,7 +353,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 
   try {
-    status('⁉️🎤🎥');
+    status('Проверка');
 
     // Автоматически запрашиваем доступ
 //    localStream = await navigator.mediaDevices.getUserMedia({ video: !AUDIO_ONLY, audio: true });
@@ -376,7 +384,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   } catch (err) {
     // Отказ в доступе, нет устройств или небезопасный контекст (не HTTPS).
     // status('Ошибка доступа к камере/микрофону: ' + err.message);
-     status('🚫🎤🎥🚫');
+     status('Ошибка');
      console.log(err.message)
     console.error(err);
   }
