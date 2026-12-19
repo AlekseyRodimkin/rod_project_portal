@@ -13,6 +13,13 @@
 
     <div id="remoteWrapper" class="call-remote">
         <video id="remote" autoplay playsinline></video>
+        <div id="remoteOff" class="call-remote-off d-none">
+            {% if peer_avatar %}<img src="{{ peer_avatar }}" alt="">{% endif %}
+        </div>
+        <div class="call-remote-icons">
+            <i id="remoteCamOff" class="bi bi-camera-video-off-fill d-none"></i>
+            <i id="remoteMicOff" class="bi bi-mic-mute-fill d-none"></i>
+        </div>
         <div class="call-peer-badge">
             {{ peer_name }}
         </div>

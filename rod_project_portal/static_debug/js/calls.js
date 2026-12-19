@@ -95,6 +95,7 @@ function createPeer() {
     if (pc.connectionState === 'connected') {
       stopRingback();
       startTimer();
+      sendMediaState();
     } else if (pc.connectionState === 'failed') {
       endCall('Соединение потеряно', 1500);
     }
@@ -135,7 +136,16 @@ function endCall(message, delay = 100) {
 // Отправка сигнального сообщения собеседнику (через сервер)
 // data содержит одно из: offer, answer, ice
 function sendSignal(data) { ws.send(JSON.stringify({ type: 'signal', data })); }
+
 async function handleSignal(data) { // Обработка входящего сигнала от собеседника
+  // Состояние микрофона и камеры собеседника
+  if (data.media) {
+    $('remoteOff').classList.toggle('d-none', data.media.cam);
+    $('remoteCamOff').classList.toggle('d-none', data.media.cam);
+    $('remoteMicOff').classList.toggle('d-none', data.media.mic);
+    return;
+  }
+
   if (data.offer) {
     // Пришло предложение звонка: создаём соединение и отвечаем на него
     createPeer();
@@ -151,6 +161,14 @@ async function handleSignal(data) { // Обработка входящего с�
     // Ошибку только логируем (кандидат мог прийти не вовремя)
     try { await pc.addIceCandidate(data.ice); } catch (e) { console.warn(e); }
   }
+}
+
+// Сообщаем собеседнику, включены ли у нас микрофон и камера
+function sendMediaState() {
+  if (!ws || ws.readyState !== WebSocket.OPEN || !localStream) return;
+  const a = localStream.getAudioTracks()[0];
+  const v = localStream.getVideoTracks()[0];
+  sendSignal({ media: { mic: a ? a.enabled : false, cam: v ? v.enabled : false } });
 }
 
 function autoJoinRoom() { // Автоматический вход в комнату через WebSocket
@@ -220,6 +238,7 @@ $('toggleMicBtn').onclick = () => {
     $('toggleMicBtn').classList.remove('btn-dark');
     $('toggleMicBtn').classList.add('btn-danger');$('toggleMicBtn').title = 'Включить микрофон';
   }
+  sendMediaState();
 };
 
 // Кнопка камеры
@@ -241,7 +260,7 @@ $('toggleCamBtn').onclick = () => {
     $('toggleCamBtn').classList.remove('btn-dark');
     $('toggleCamBtn').classList.add('btn-danger');$('toggleCamBtn').title = 'Включить камеру';
   }
-
+  sendMediaState();
 };
 
 // Подгоняет рамку превью «Вы» под реальный формат камеры
