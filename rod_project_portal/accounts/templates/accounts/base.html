@@ -73,17 +73,28 @@
                 </a>
                 {% endif %}
 
-                <button type="button" class="btn p-0 rounded-circle overflow-hidden border-0"
-                        style="width: 32px; height: 32px;" data-bs-toggle="modal" data-bs-target="#profileModal"
-                        title="Профиль">
-                    {% if user.profile.avatar %}
-                    <img src="{{ user.profile.avatar.url }}" alt="" class="w-100 h-100 object-fit-cover">
-                    {% else %}
-                    <span class="w-100 h-100 d-flex align-items-center justify-content-center bg-secondary text-white fw-bold">
+                <div class="haptic-wrap d-inline-block rounded-circle overflow-hidden"
+                     style="width: 32px; height: 32px;">
+                    <input type="checkbox"
+                           switch
+                           class="haptic-switch"
+                           aria-label="Профиль"
+                           data-bs-toggle="modal"
+                           data-bs-target="#profileModal">
+                    <button type="button"
+                            class="btn p-0 rounded-circle overflow-hidden border-0 w-100 h-100 pe-none"
+                            tabindex="-1"
+                            title="Профиль">
+                        {% if user.profile.avatar %}
+                        <img src="{{ user.profile.avatar.url }}" alt="" class="w-100 h-100 object-fit-cover">
+                        {% else %}
+                        <span class="w-100 h-100 d-flex align-items-center justify-content-center bg-secondary text-white fw-bold">
                         {{ user.username|slice:":1"|upper }}
-                    </span>
-                    {% endif %}
-                </button>
+                        </span>
+                        {% endif %}
+                    </button>
+                </div>
+
 
                 {% else %}
                 <!-- Если не авторизован -->
