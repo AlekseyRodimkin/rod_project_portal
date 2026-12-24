@@ -110,13 +110,16 @@ class CallHistory(models.Model):
 
     @property
     def formatted_time(self):
-        """Отображать время звонка если он сегодня и дату если не сегодня"""
-        local_time = timezone.localtime(self.start_time)
-        now = timezone.localtime(timezone.now())
+        """Сегодня / Вчера / дата"""
+        call_date = timezone.localtime(self.start_time).date()  # дата звонка в местном часовом поясе
+        today = timezone.localdate()  # сегодняшняя дата в местном часовом поясе
+        days_ago = (today - call_date).days  # сколько дней назад был звонок
 
-        if local_time.date() == now.date():
-            return local_time.strftime("%H:%M")
-        return local_time.strftime("%d.%m.%Y")
+        if days_ago == 0:
+            return "Сегодня"
+        if days_ago == 1:
+            return "Вчера"
+        return call_date.strftime("%d.%m.%Y")
 
     class Meta:
         verbose_name = "История звонка"

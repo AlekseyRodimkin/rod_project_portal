@@ -4,312 +4,252 @@
 {% block title %}VPN{% endblock %}
 
 {% block body %}
-<div class="mb-5 bg-body-tertiary">
-    <h3 class="mb-3 text-primary">VPN</h3>
+<div class="container py-0">
 
-    {% for vpn_item in user_vpns %}
-    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
-            <strong class="fs-5">{{ vpn_item.vpn.name }}</strong>
-            <table class="table table-sm table-borderless mt-2 mb-0 border-0 rounded-4">
-                <tbody>
+    <!-- ===================== VPN ===================== -->
+    <div class="card shadow-sm border rounded-4 p-3 bg-body mb-2">
+        <h5 class="fw-normal mb-3">VPN</h5>
+
+        <div class="list-group list-group-flush rounded-3 overflow-hidden">
+
+            <!-- VPN пользователя -->
+            {% for vpn_item in user_vpns %}
+            <div class="list-group-item bg-body-tertiary border-bottom py-3">
+                <div class="fw-semibold mb-2">{{ vpn_item.vpn.name }}</div>
 
                 {% if vpn_item.vpn.qr %}
-                <tr>
-                    <td style="width: 120px;" class="text-secondary">QR для подключения:</td>
-                    <td>
-                        <img src="{{ vpn_item.vpn.qr }}"
-                             alt="QR-код"
-                             class="img-fluid rounded border"
-                             style="max-width: 180px;">
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">QR для подключения</div>
+                    <img src="{{ vpn_item.vpn.qr }}" alt="QR-код"
+                         class="img-fluid rounded border" style="max-width: 180px;">
+                </div>
                 {% endif %}
 
                 {% if vpn_item.vpn.location %}
-                <tr>
-                    <td class="text-secondary">Локация:</td>
-                    <td class="text-break text-secondary">{{ vpn_item.vpn.location }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Локация</div>
+                    <div class="text-break">{{ vpn_item.vpn.location }}</div>
+                </div>
                 {% endif %}
 
-
                 {% if vpn_item.vpn.description %}
-                <tr>
-                    <td class="text-secondary">Описание:</td>
-                    <td class="text-break text-secondary">{{ vpn_item.vpn.description }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Описание</div>
+                    <div class="text-break">{{ vpn_item.vpn.description }}</div>
+                </div>
                 {% endif %}
 
                 {% if vpn_item.vpn.instructions %}
-                <tr>
-                    <td class="text-secondary">Инструкция:</td>
-                    <td class="text-break text-secondary">{{ vpn_item.vpn.instructions }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Инструкция</div>
+                    <div class="text-break">{{ vpn_item.vpn.instructions }}</div>
+                </div>
                 {% endif %}
 
                 {% if vpn_item.username %}
-                <tr>
-                    <td class="text-secondary">Логин:</td>
-                    <td class="text-break">
-                        <div class="d-flex flex-column flex-sm-row gap-2">
-                            <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
-                                   value="{{  vpn_item.username }}"
-                                   readonly>
-                            <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-copy" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                          d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">Логин</div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
+                               value="{{ vpn_item.username }}" readonly>
+                        <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endif %}
 
                 {% if vpn_item.key %}
-                <tr>
-                    <td class="text-secondary">Ключ для подключения:</td>
-                    <td class="text-break">
-                        <div class="d-flex flex-column flex-sm-row gap-2">
-                            <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
-                                   value="{{  vpn_item.key }}"
-                                   readonly>
-                            <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-copy" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                          d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">Ключ для подключения</div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
+                               value="{{ vpn_item.key }}" readonly>
+                        <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endif %}
 
                 {% if vpn_item.secret %}
-                <tr>
-                    <td class="text-secondary">Секрет (пароль):</td>
-                    <td class="text-break">
-                        <div class="d-flex flex-column flex-sm-row gap-2">
-                            <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
-                                   value="{{  vpn_item.secret }}"
-                                   readonly>
-                            <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-copy" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                          d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">Секрет (пароль)</div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
+                               value="{{ vpn_item.secret }}" readonly>
+                        <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endif %}
 
                 {% if vpn_item.url %}
-                <tr>
-                    <td class="text-secondary">Ссылка подписки:</td>
-                    <td class="text-break">
-                        <div class="d-flex flex-column flex-sm-row gap-2">
-                            <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
-                                   value="{{  vpn_item.url }}"
-                                   readonly>
-                            <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-copy" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                          d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">Ссылка подписки</div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
+                               value="{{ vpn_item.url }}" readonly>
+                        <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endif %}
+            </div>
+            {% endfor %}
 
-                </tbody>
-            </table>
-    </div>
-    {% endfor %}
-
-    {% for vpn in available_vpns %}
-    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
-
-            <strong class="fs-5">{{ vpn.name }}</strong>
-            <form method="post" action="{% url 'accounts:create_ticket' %}">
-                {% csrf_token %}
-                <input type="hidden" name="service_type" value="vpn">
-                <input type="hidden" name="service_id" value="{{ vpn.id }}">
-                <button type="submit" class="btn btn-primary">Запросить</button>
-            </form>
-
-            <table class="table table-sm table-borderless mt-2 mb-0">
-                <tbody>
+            <!-- VPN, которые можно запросить -->
+            {% for vpn in available_vpns %}
+            <div class="list-group-item bg-body-tertiary border-bottom py-3">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <div class="fw-semibold">{{ vpn.name }}</div>
+                    <form method="post" action="{% url 'accounts:create_ticket' %}" class="m-0">
+                        {% csrf_token %}
+                        <input type="hidden" name="service_type" value="vpn">
+                        <input type="hidden" name="service_id" value="{{ vpn.id }}">
+                        <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Запросить</button>
+                    </form>
+                </div>
 
                 {% if vpn.location %}
-                <tr>
-                    <td class="text-secondary">Локация:</td>
-                    <td class="text-break text-secondary">{{ vpn.location }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Локация</div>
+                    <div class="text-break">{{ vpn.location }}</div>
+                </div>
                 {% endif %}
 
                 {% if vpn.description %}
-                <tr>
-                    <td class="text-secondary">Описание:</td>
-                    <td class="text-break text-secondary">{{ vpn.description }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Описание</div>
+                    <div class="text-break">{{ vpn.description }}</div>
+                </div>
                 {% endif %}
+            </div>
+            {% endfor %}
 
-                </tbody>
-            </table>
-
+        </div>
     </div>
-    {% endfor %}
 
+    <!-- ===================== Proxy ===================== -->
+    <div class="card shadow-sm border rounded-4 p-3 bg-body mb-2">
+        <h5 class="fw-normal mb-3">Proxy</h5>
 
-    <h3 class="mb-3 text-primary">Proxy</h3>
+        <div class="list-group list-group-flush rounded-3 overflow-hidden">
 
-    {% for proxy_item in user_proxies %}
-    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
-            <strong class="fs-5">{{ proxy_item.proxy.name }}</strong>
-            <table class="table table-sm table-borderless mt-2 mb-0">
-                <tbody>
+            <!-- Прокси пользователя -->
+            {% for proxy_item in user_proxies %}
+            <div class="list-group-item bg-body-tertiary border-bottom py-3">
+                <div class="fw-semibold mb-2">{{ proxy_item.proxy.name }}</div>
 
                 {% if proxy_item.proxy.location %}
-                <tr>
-                    <td class="text-secondary">Локация:</td>
-                    <td class="text-break text-secondary">{{ proxy_item.proxy.location }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Локация</div>
+                    <div class="text-break">{{ proxy_item.proxy.location }}</div>
+                </div>
                 {% endif %}
 
                 {% if proxy_item.proxy.ip %}
-                <tr>
-                    <td class="text-secondary">IP:</td>
-                    <td class="text-break">
-                        <div class="d-flex flex-column flex-sm-row gap-2">
-                            <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
-                                   value="{{ proxy_item.proxy.ip }}"
-                                   readonly>
-                            <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-copy" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                          d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">IP</div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
+                               value="{{ proxy_item.proxy.ip }}" readonly>
+                        <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endif %}
 
                 {% if proxy_item.proxy.port %}
-                <tr>
-                    <td class="text-secondary">Порт:</td>
-                    <td>{{ proxy_item.proxy.port }}</td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Порт</div>
+                    <div>{{ proxy_item.proxy.port }}</div>
+                </div>
                 {% endif %}
 
                 {% if proxy_item.username %}
-                <tr>
-                    <td class="text-secondary">Логин:</td>
-                    <td>{{ proxy_item.username }}</td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Логин</div>
+                    <div>{{ proxy_item.username }}</div>
+                </div>
                 {% endif %}
 
                 {% if proxy_item.secret %}
-                <tr>
-                    <td class="text-secondary">Секрет (пароль):</td>
-                    <td class="text-break">
-                        <div class="d-flex flex-column flex-sm-row gap-2">
-                            <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
-                                   value="{{ proxy_item.secret }}"
-                                   readonly>
-                            <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-copy" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                          d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">Секрет (пароль)</div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
+                               value="{{ proxy_item.secret }}" readonly>
+                        <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endif %}
 
-
                 {% if proxy_item.proxy.description %}
-                <tr>
-                    <td class="text-secondary">Описание:</td>
-                    <td class="text-break text-secondary">{{ proxy_item.proxy.description }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Описание</div>
+                    <div class="text-break">{{ proxy_item.proxy.description }}</div>
+                </div>
                 {% endif %}
 
                 {% if proxy_item.proxy.instructions %}
-                <tr>
-                    <td class="text-secondary">Инструкция:</td>
-                    <td class="text-break text-secondary">{{ proxy_item.proxy.instructions }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Инструкция</div>
+                    <div class="text-break">{{ proxy_item.proxy.instructions }}</div>
+                </div>
                 {% endif %}
-
 
                 {% if proxy_item.url %}
-                <tr>
-                    <td class="text-secondary">Ссылка для быстрого подключения:</td>
-                    <td class="text-break">
-                        <div class="d-flex flex-column flex-sm-row gap-2">
-                            <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
-                                   value="{{ proxy_item.url }}"
-                                   readonly>
-                            <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-copy" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                          d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary mb-1">Ссылка для быстрого подключения</div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input type="text" class="form-control form-control-sm bg-body text-body copy-input"
+                               value="{{ proxy_item.url }}" readonly>
+                        <button class="btn btn-outline-secondary copy-btn flex-shrink-0">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endif %}
+            </div>
+            {% endfor %}
 
-                </tbody>
-            </table>
-    </div>
-    {% endfor %}
-
-    {% for proxy in available_proxies %}
-    <div class="card shadow-sm border-0 rounded-4 bg-body-secondary mb-3 p-3">
-            <strong class="fs-5">{{ proxy.name }}</strong>
-
-            <form method="post" action="{% url 'accounts:create_ticket' %}">
-                {% csrf_token %}
-                <input type="hidden" name="service_type" value="proxy">
-                <input type="hidden" name="service_id" value="{{ proxy.id }}">
-                <button type="submit" class="btn btn-primary">Запросить</button>
-            </form>
-
-            <table class="table table-sm table-borderless mt-2 mb-0">
-                <tbody>
+            <!-- Прокси, которые можно запросить -->
+            {% for proxy in available_proxies %}
+            <div class="list-group-item bg-body-tertiary border-bottom py-3">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <div class="fw-semibold">{{ proxy.name }}</div>
+                    <form method="post" action="{% url 'accounts:create_ticket' %}" class="m-0">
+                        {% csrf_token %}
+                        <input type="hidden" name="service_type" value="proxy">
+                        <input type="hidden" name="service_id" value="{{ proxy.id }}">
+                        <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Запросить</button>
+                    </form>
+                </div>
 
                 {% if proxy.location %}
-                <tr>
-                    <td class="text-secondary">Локация:</td>
-                    <td class="text-break text-secondary">{{ proxy.location }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Локация</div>
+                    <div class="text-break">{{ proxy.location }}</div>
+                </div>
                 {% endif %}
-
 
                 {% if proxy.description %}
-                <tr>
-                    <td class="text-secondary">Описание:</td>
-                    <td class="text-break text-secondary">{{ proxy.description }}
-                </tr>
+                <div class="mb-2">
+                    <div class="small text-secondary">Описание</div>
+                    <div class="text-break">{{ proxy.description }}</div>
+                </div>
                 {% endif %}
+            </div>
+            {% endfor %}
 
-                </tbody>
-            </table>
+        </div>
     </div>
-    {% endfor %}
 
 </div>
 {% endblock %}

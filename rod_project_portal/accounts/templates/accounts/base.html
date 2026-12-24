@@ -26,7 +26,8 @@
     <meta name="apple-mobile-web-app-title" content="Rod Project">
 </head>
 
-<body class="bg-body-tertiary">
+<!--<body class="bg-body-tertiary">-->
+<body>
 {% block header %}
 <header class="bg-primary border-bottom fixed-top" style="color: var(--bs-body-bg);">
     <div class="container-fluid px-2 px-md-3">
@@ -34,7 +35,7 @@
 
             <div class="d-flex align-items-center text-truncate">
                 <a href="{% url 'calls:contacts' %}"
-                   class="d-inline-flex link-body-emphasis text-decoration-none fs-6 fs-md-4 text-nowrap text-reset">
+                   class="d-inline-flex link-body-emphasis text-decoration-none fw-normal fs-md-4 text-nowrap text-reset">
                     Rod-Project<span class="ms-1 fw-bold">Portal</span>
                 </a>
             </div>
@@ -42,17 +43,17 @@
             {% if user.is_authenticated %}
 
             <!-- Предупреждение видно только на больших экранах -->
-            <div class="small text-center d-none d-lg-block text-reset">
+            <div class="fw-normal text-center d-none d-lg-block text-reset">
                 Не передавайте ключи посторонним
             </div>
 
             <!-- Правая панель управления -->
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-3">
 
                 <!-- Уведомления -->
                 {% if unread_notifications_count > 0 %}
-                <a href="{% url 'accounts:notifications' %}" class="btn btn-sm position-relative p-1 text-danger">
-                    <i class="bi bi-bell" style="font-size: 16px;"></i>
+                <a href="{% url 'accounts:notifications' %}" class="btn btn-sm position-relative p-0 text-danger">
+                    <i class="bi bi-bell-fill" style="font-size: 18px;"></i>
 
                     <!-- бейдж количества -->
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
@@ -61,14 +62,14 @@
                     </span>
                 </a>
                 {% else %}
-                <a href="{% url 'accounts:notifications' %}" class="btn btn-sm position-relative p-1 text-reset">
-                    <i class="bi bi-bell" style="font-size: 16px;"></i>
+                <a href="{% url 'accounts:notifications' %}" class="btn btn-sm position-relative p-0 text-reset">
+                    <i class="bi bi-bell-fill" style="font-size: 18px;"></i>
                 </a>
                 {% endif %}
 
                 {% if user_is_admin %}
                 <a href="{% url 'admin:index' %}"
-                   class="btn btn-sm btn-danger" target="_blank">
+                   class="btn btn-sm btn-dark" target="_blank">
                     Админка
                 </a>
                 {% endif %}
@@ -82,13 +83,13 @@
                            data-bs-toggle="modal"
                            data-bs-target="#profileModal">
                     <button type="button"
-                            class="btn p-0 rounded-circle overflow-hidden border-0 w-100 h-100 pe-none"
+                            class="btn p-0 rounded-circle overflow-hidden border w-100 h-100 pe-none bg-body fw-bold"
                             tabindex="-1"
                             title="Профиль">
                         {% if user.profile.avatar %}
                         <img src="{{ user.profile.avatar.url }}" alt="" class="w-100 h-100 object-fit-cover">
                         {% else %}
-                        <span class="w-100 h-100 d-flex align-items-center justify-content-center bg-secondary text-white fw-bold">
+                        <span class="w-100 h-100 d-flex align-items-center justify-content-center bg-body text-white fw-bold">
                         {{ user.username|slice:":1"|upper }}
                         </span>
                         {% endif %}

@@ -1,3 +1,34 @@
+@property --call-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 160deg;
+}
+
+@keyframes call-rotate {
+    to { --call-angle: 520deg; }   /* 160 + 360 = полный оборот */
+}
+
+
+/* Шрифт, плотность и сглаживание: сразу на все элементы сайта */
+:root {
+    --bs-body-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+                           "Inter Variable", Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body,
+body *:not(.bi) {                       /* .bi исключён, чтобы не сломать иконки */
+    font-family: var(--bs-body-font-family);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;            /* наследуется всеми элементами */
+}
+
+/* ==========================================================================
+   1. main.html
+   ========================================================================== */
+
 /* main.html */
 /* .transition-hover {
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
@@ -9,11 +40,175 @@
 */
 
 
+/* ==========================================================================
+   2. Цвета тем
+   ========================================================================== */
+
+/* ===== Светлая тема (как стандартная светлая у Bootstrap) ===== */
+[data-bs-theme="light"] {
+    /* --- Фоны --- */
+    --bs-body-bg: #ffffff;                /* фон страницы, окна (профиль), поля ввода, нижнее меню */
+    --bs-body-bg-rgb: 255, 255, 255;      /* то же в RGB: полупрозрачный фон нижнего меню */
+
+    --bs-secondary-bg: #e9ecef;           /* bg-body-secondary: шапка-карточки «Контакты» и «История звонков» */
+    --bs-secondary-bg-rgb: 233, 236, 239; /* то же в RGB */
+
+    --bs-tertiary-bg: #f8f9fa;            /* bg-body-tertiary: строки внутри карточек (друзья, звонки) */
+    --bs-tertiary-bg-rgb: 248, 249, 250;  /* то же в RGB */
+
+    /* --- Текст и рамки --- */
+    --bs-body-color: #212529;             /* основной цвет текста на всём сайте */
+    --bs-body-color-rgb: 33, 37, 41;      /* то же в RGB: text-body и производные цвета */
+    --bs-border-color: #dee2e6;           /* цвет рамок: строка поиска, списки, нижнее меню */
+
+    /* --- Акцентный цвет (синий, как primary у Bootstrap) --- */
+    --bs-primary: #0d6efd;                /* кнопки (btn-primary), text-primary, активная вкладка в меню */
+    --bs-primary-rgb: 13, 110, 253;       /* то же в RGB: ШАПКА (bg-primary), прозрачные акценты (кружки аватаров) */
+    --bs-link-color: #0d6efd;             /* цвет обычных ссылок */
+
+    /* --- Свои переменные --- */
+    --call-stops: #ffffff 0%, #ffffff 50%, #dbeafe 75%, #0d6efd 100%; /* фон экрана дозвона и аудиозвонка (.call-backdrop) */
+    --nav-active-bg: rgba(0, 0, 0, .06);  /* овал под активной вкладкой нижнего меню */
+}
+
+/* ===== Тёмная тема (максимально чёрная страница) ===== */
+[data-bs-theme="dark"] {
+    /* --- Фоны --- */
+    --bs-body-bg: #000000;                /* фон страницы, окна (профиль), поля ввода, нижнее меню */
+    --bs-body-bg-rgb: 0, 0, 0;            /* то же в RGB: полупрозрачный фон нижнего меню */
+
+    --bs-secondary-bg: #16181b;           /* bg-body-secondary: карточки «Контакты» и «История звонков» */
+    --bs-secondary-bg-rgb: 22, 24, 27;    /* то же в RGB */
+
+    --bs-tertiary-bg: #0f1113;            /* bg-body-tertiary: строки внутри карточек (друзья, звонки) */
+    --bs-tertiary-bg-rgb: 15, 17, 19;     /* то же в RGB */
+
+    /* --- Текст и рамки --- */
+    --bs-body-color: #dee2e6;             /* основной цвет текста на всём сайте */
+    --bs-body-color-rgb: 222, 226, 230;   /* то же в RGB: text-body и производные цвета */
+    --bs-border-color: #2a2d31;           /* цвет рамок: строка поиска, списки, нижнее меню */
+
+    /* --- Акцентный цвет (тот же синий) --- */
+    --bs-primary: #0d6efd;                /* кнопки (btn-primary), text-primary, активная вкладка в меню */
+    --bs-primary-rgb: 13, 110, 253;       /* то же в RGB: ШАПКА (bg-primary), прозрачные акценты (кружки аватаров) */
+    --bs-link-color: #6ea8fe;             /* цвет обычных ссылок (светлее, чтобы читались на чёрном) */
+
+    /* --- Свои переменные --- */
+    --call-stops: #000000 0%, #000000 50%, #0a1a3a 75%, #12347a 100%; /* фон экрана дозвона и аудиозвонка (.call-backdrop) */
+    --nav-active-bg: rgba(255, 255, 255, .1); /* овал под активной вкладкой (светлый) */
+}
+
+
+/* ==========================================================================
+   3. Общие элементы Bootstrap
+   ========================================================================== */
+
+/* Кнопки Bootstrap не читают --bs-primary, у них свои переменные */
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--bs-primary) 85%, black);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-primary) 85%, black);
+    --bs-btn-active-bg: color-mix(in srgb, var(--bs-primary) 75%, black);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--bs-primary) 75%, black);
+    --bs-btn-disabled-bg: var(--bs-primary);
+    --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+}
+
+/* Карточки: полупрозрачные, чтобы градиент страницы слегка просвечивал */
+.card.bg-body-secondary {
+    background-color: rgba(var(--bs-secondary-bg-rgb), .85) !important;
+    backdrop-filter: blur(10px);
+}
+
+
+/* ==========================================================================
+   4. Фон страницы
+   ========================================================================== */
+
+/* Фон страницы: градиент по теме */
+html { background: var(--bs-body-bg); }   /* запасной цвет, пока градиент не нарисован */
+body { background: transparent; }
+body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
+    background: var(--page);
+}
+
+
+/* ==========================================================================
+   5. Нижнее меню
+   ========================================================================== */
+
+/* Нижнее меню: фиксированной ширины, поверх страницы */
+.bottom-nav {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 1040;
+    width: 260px;                       /* одинаковая ширина на любом устройстве */
+    display: flex; gap: 4px; padding: 6px;
+    border-radius: 999px;
+    background: rgba(var(--bs-body-bg-rgb), .85);
+    border: 1px solid var(--bs-border-color);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .25);
+}
+
+.bottom-nav__item {
+    flex: 1 1 0;                        /* три равные части */
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 2px 0; border-radius: 999px;
+    font-size: .7rem; font-weight: 500;
+    color: var(--bs-secondary-color); text-decoration: none;
+}
+
+.bottom-nav__item.active {
+    background: var(--nav-active-bg);
+    color: var(--bs-primary);
+}
+
+/* Чтобы меню не закрывало конец страницы */
+body:has(.bottom-nav) { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+
+
+/* ==========================================================================
+   6. Тактильный отклик в Safari
+   ========================================================================== */
+
+/* Для таптика в сафари при нажатии на кнопу если приложение открыто как вкладка на главном экране */
+.haptic-wrap {
+  position: relative;
+}
+
+.haptic-switch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+
+/* ==========================================================================
+   7. Экран звонка (call.html)
+   ========================================================================== */
+
 /* call.html */
 .call-screen {
     position: fixed; inset: 0; z-index: 1040;
     overflow: hidden; background: #000; color: #fff;
 }
+
 /* На компьютере тот же экран */
 @media (min-width: 768px) {
     .call-screen {
@@ -22,38 +217,61 @@
         border-radius: 1.5rem; box-shadow: 0 1rem 3rem rgba(0, 0, 0, .5);
     }
 }
+
+/* На странице звонка запрещаем прокрутку документа под экраном звонка */
+html:has(.call-screen),
+body:has(.call-screen) {
+    overflow: hidden;
+    height: 100%;
+    overscroll-behavior: none;
+}
+
+/* Обёртка base.html на странице звонка не нужна: убираем её отступы */
+.container:has(> .call-screen),
+.container:has(.call-screen) {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* --- Видео собеседника --- */
 .call-remote { position: absolute; inset: 0; z-index: 0; }
 .call-remote video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 
-/* Экран дозвона / аудиозвонка */
+/* Камера собеседника выключена: размытый аватар вместо чёрного кадра */
+.call-remote-off {
+    position: absolute; inset: 0; z-index: 1; overflow: hidden;
+    background: linear-gradient(160deg, #000000 0%, #0a1a3a 55%, #12347a 100%);
+}
+.call-remote-off img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: blur(12px) brightness(.7); transform: scale(1.15);
+}
+.call-remote-icons {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; gap: 16px; font-size: 2.5rem; color: #fff; z-index: 2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+
+/* --- Экран дозвона / аудиозвонка --- */
 /* Базовые свойства для фона звонка */
 .call-backdrop {
     position: absolute; inset: 0; z-index: 1;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+    background: linear-gradient(var(--call-angle), var(--call-stops));
+    animation: call-rotate 16s linear infinite;   /* больше число = медленнее */
 }
 
-/* Светлый фон с картинкой
-[data-bs-theme="light"] .call-backdrop {
-    background: url('../img/call_bg_light.jpg') center / cover no-repeat,
-                linear-gradient(160deg, #e2e8f0, #f8fafc);
+/* Окно входящего звонка */
+.incoming-card {
+    min-height: 440px;                 /* вытянуто вверх-вниз: больше число = выше */
+    justify-content: center;           /* содержимое по центру по вертикали */
+    background: linear-gradient(var(--call-angle), var(--call-stops));
+    animation: call-rotate 16s linear infinite;   /* та же вращающаяся анимация */
 }
 
-/* Темный фон с картинкой
-[data-bs-theme="dark"] .call-backdrop {
-    background: url('../img/call_bg_dark.jpg') center / cover no-repeat,
-                linear-gradient(160deg, #1b1530, #0d0d12);
-}
-*/
-
-/* Светлая тема: бело-синий градиент */
-[data-bs-theme="light"] .call-backdrop {
-    background: linear-gradient(160deg, #ffffff 0%, #dbeafe 50%, #93c5fd 100%);
-}
-
-/* Тёмная тема: чёрно-синий градиент */
-[data-bs-theme="dark"] .call-backdrop {
-    background: linear-gradient(160deg, #000000 0%, #0a1a3a 55%, #12347a 100%);
-}
+/* Цвет текста по темам (в светлой градиент светлый, в тёмной тёмный) */
+[data-bs-theme="light"] .incoming-card { --bs-card-color: #1a1d20; }
+[data-bs-theme="dark"]  .incoming-card { --bs-card-color: #ffffff; }
 
 /* Базовые стили */
 .call-avatar {
@@ -103,6 +321,7 @@
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
+/* --- Моё изображение --- */
 /* Моё изображение: сверху справа, размер задан жёстко и не зависит от видео */
 .call-local {
     position: absolute; top: calc(16px + env(safe-area-inset-top)); right: 16px; z-index: 3;
@@ -110,10 +329,12 @@
     border-radius: 1rem; overflow: hidden;
     background: #000; box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .5);
 }
+
 /* Компьютер: горизонтальная веб-камера, рамка шире и ниже */
 @media (min-width: 768px) {
     .call-local { width: 150px; height: 112px; }
 }
+
 .call-local video {
     width: 100%;
     height: 100%;
@@ -121,6 +342,7 @@
     transform: scaleX(-1);
 }
 
+/* --- Панель управления и плашка имени --- */
 /* Панель управления поверх звонка */
 .call-controls {
     position: absolute; left: 50%; bottom: calc(60px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -134,89 +356,11 @@
     position: absolute;
     top: calc(16px + env(safe-area-inset-top));
     left: 16px;
-    z-index: 2;
+    z-index: 3;                          /* выше размытого слоя .call-remote-off */
     padding: 6px 14px;
     border-radius: 999px;
     background: rgba(0, 0, 0, .45);
     color: #fff;
     font-size: 0.85rem;
     font-weight: 500;
-}
-
-/* На странице звонка запрещаем прокрутку документа под экраном звонка */
-html:has(.call-screen),
-body:has(.call-screen) {
-    overflow: hidden;
-    height: 100%;
-    overscroll-behavior: none;
-}
-/* Обёртка base.html на странице звонка не нужна: убираем её отступы */
-.container:has(> .call-screen),
-.container:has(.call-screen) {
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-/* Нижнее меню: фиксированной ширины, поверх страницы */
-.bottom-nav {
-    position: fixed; left: 50%; transform: translateX(-50%);
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    z-index: 1040;
-    width: 300px;                       /* одинаковая ширина на любом устройстве */
-    display: flex; gap: 4px; padding: 6px;
-    border-radius: 999px;
-    background: rgba(var(--bs-body-bg-rgb), .85);
-    border: 1px solid var(--bs-border-color);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .25);
-}
-.bottom-nav__item {
-    flex: 1 1 0;                        /* три равные части */
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 8px 0; border-radius: 999px;
-    font-size: .7rem; font-weight: 600;
-    color: var(--bs-secondary-color); text-decoration: none;
-}
-.bottom-nav__item.active {
-    background: rgba(0, 0, 0, .35);   /* тёмный овал */
-    color: var(--bs-primary);         /* синие иконка и подпись */
-}
-
-[data-bs-theme="light"] .bottom-nav__item.active {
-    background: rgba(0, 0, 0, .05);   /* светлый овал */
-    color: var(--bs-primary);
-}
-
-/* Чтобы меню не закрывало конец страницы */
-body:has(.bottom-nav) { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-
-.call-remote-off {
-    position: absolute; inset: 0; z-index: 1; overflow: hidden;
-    background: linear-gradient(160deg, #000000 0%, #0a1a3a 55%, #12347a 100%);
-}
-.call-remote-off img {
-    width: 100%; height: 100%; object-fit: cover;
-    filter: blur(12px) brightness(.7); transform: scale(1.15);
-}
-.call-remote-icons {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    display: flex; gap: 16px; font-size: 2.5rem; color: #fff; z-index: 2;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
-}
-.call-peer-badge { z-index: 3; }
-
-/* Для таптика в сафари при нажатии на кнопу если приложение открыто как вкладка на главном экране */
-.haptic-wrap {
-  position: relative;
-}
-
-.haptic-switch {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-  z-index: 2;
 }
