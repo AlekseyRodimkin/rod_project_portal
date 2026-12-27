@@ -1,18 +1,15 @@
-// Видеозвонок 1 на 1: WebRTC + WebSocket для сигнализации
-// Звонок стартует автоматически при загрузке страницы.
+// Звонок стартует автоматически при загрузке страницы
 
 const $ = id => document.getElementById(id);
 const status = t => {
   stopTimer();   // любой новый статус останавливает таймер
   $('status').textContent = t;
 };
-
 let ws = null; // WebSocket-соединение с сигнальным сервером
-pc = null; // WebRTC-соединение с собеседником (RTCPeerConnection)
+let pc = null; // WebRTC-соединение с собеседником (RTCPeerConnection)
 localStream = null; // свой поток (камера + микрофон)
 let facingMode = 'user';       // какая камера сейчас: 'user' = фронтальная, 'environment' = основная
 let switchingCamera = false;   // защита от повторного нажатия, пока идёт переключение
-
 // Очередь промисов: заставляет асинхронные сигнальные операции
 // выполняться строго по одной и в порядке поступления
 // (иначе createOffer / setRemoteDescription могут перемешаться)
@@ -22,12 +19,14 @@ const CONTACTS_URL = ($('room') && $('room').dataset.contactsUrl) || '/portal/co
 const TURN_URL = ($('room') && $('room').dataset.turnUrl) || '/portal/calls/turn/';
 const AUDIO_ONLY = new URLSearchParams(window.location.search).get('mode') === 'audio'; // Режим звонка: ?mode=audio — только звук, камера не запрашивается и не включается
 const ringback = new Audio('/static/sounds/ringback.mp3');
-const answerSound = new Audio('/static/sounds/answer.mp3');   // короткий щелчок/сигнал
-
+const answerSound = new Audio('/static/sounds/pluck.mp3');
+const endSound = new Audio('/static/sounds/pebble.mp3');
+answerSound.preload = 'auto';
+answerSound.load();
+endSound.preload = 'auto';
+endSound.load();
 ringback.loop = true;
-
 let ringbackWanted = false;   // нужны ли сейчас гудки
-
 let ICE_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
 
 async function loadIceServers() {
@@ -49,8 +48,18 @@ function startRingback() {
   ringback.play().catch(e => {
     console.warn('Звук вызова заблокирован браузером, включится после первого действия:', e);
     // Повторяем попытку при первом действии пользователя на странице
-    const retry = () => {
+        const retry = () => {
       if (ringbackWanted) ringback.play().catch(() => {});
+      [answerSound, endSound].forEach(snd => {
+        snd.muted = true;
+        snd.play()
+          .then(() => {
+            snd.pause();
+            snd.currentTime = 0;
+            snd.muted = false;
+          })
+          .catch(() => { snd.muted = false; });
+      });
       ['click', 'keydown', 'touchstart'].forEach(ev => document.removeEventListener(ev, retry));
     };
     ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, retry));
@@ -64,9 +73,17 @@ function stopRingback() {
 }
 
 function playAnswerSound() {
+  answerSound.pause();
   answerSound.currentTime = 0;
-  answerSound.play().catch(() => {});   // если браузер запретил, просто пропускаем
+  answerSound.play().catch(e => console.warn('answerSound blocked:', e));
 }
+
+function playEndSound() {
+  endSound.pause();
+  endSound.currentTime = 0;
+  return endSound.play().catch(e => console.warn('endSound blocked:', e));
+}
+
 
 // Создание нового WebRTC-соединения
 function createPeer() {
@@ -123,15 +140,21 @@ function endCall(message, delay = 100) {
   if (message) status(message);
   stopRingback();
   stopTimer();
+  playEndSound();
 
   if (ws) ws.close();
   closePeer();
 
-   // без задержки
+  const soundMs = Number.isFinite(endSound.duration) && endSound.duration > 0
+    ? Math.ceil(endSound.duration * 1000) + 120
+    : 500;
+  const waitMs = Math.max(delay, soundMs);
+
   setTimeout(() => {
     window.location.replace(CONTACTS_URL);
-  }, delay);
+  }, waitMs);
 }
+
 
 // Отправка сигнального сообщения собеседнику (через сервер)
 // data содержит одно из: offer, answer, ice
@@ -195,8 +218,8 @@ function autoJoinRoom() { // Автоматический вход в комна
     } else if (msg.type === 'peer-joined') {
       // Вошёл второй участник — мы становимся инициатором звонка: создаём соединение и отправляем ему offer
       stopRingback();
-      playAnswerSound();          // собеседник ответил
       status('Соединение');
+      playAnswerSound();          // собеседник ответил
       queue = queue.then(async () => {
         createPeer();
         const offer = await pc.createOffer();
