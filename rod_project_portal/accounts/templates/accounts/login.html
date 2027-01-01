@@ -5,14 +5,14 @@
 {% block body %}
 <div class="row justify-content-center mt-3 mt-md-5">
     <div class="col-11 col-sm-8 col-md-6 col-lg-5 col-xl-4">
-        <form method="post" class="card border-0 p-3 p-md-4 shadow bg-body-secondary">
-            <h2 class="text-center mb-4">Вход</h2>
-            <p class="mb-4 text-secondary small">Получите логин и пароль у администратора</p>
+        <form method="post" class="card shadow-sm border rounded-4 p-3 p-md-4 bg-body">
+            <h4 class="fw-normal text-center mb-2">Вход</h4>
+            <p class="mb-4 text-secondary small text-center">Получите логин и пароль у администратора</p>
 
             {% csrf_token %}
 
             {% if form.non_field_errors %}
-            <div class="alert alert-danger">
+            <div class="alert alert-danger rounded-3 small">
                 {% for error in form.non_field_errors %}
                 {{ error }}
                 {% endfor %}
@@ -21,10 +21,10 @@
 
             {% for field in form %}
             <div class="mb-3">
-                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-                {{ field|add_class:"form-control" }}
+                <label for="{{ field.id_for_label }}" class="form-label small text-secondary mb-1">{{ field.label }}</label>
+                {{ field|add_class:"form-control rounded-pill px-3" }}
                 {% if field.errors %}
-                <div class="text-danger small">
+                <div class="text-danger small mt-1 px-2">
                     {% for error in field.errors %}
                     {{ error }}
                     {% endfor %}
@@ -33,7 +33,7 @@
             </div>
             {% endfor %}
 
-            <button type="submit" class="btn btn-primary w-100 py-2">Вход</button>
+            <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 mt-2">Войти</button>
         </form>
     </div>
 </div>

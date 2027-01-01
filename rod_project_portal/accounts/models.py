@@ -1,5 +1,10 @@
+import time
+
 from django.contrib.auth.models import User
 from django.db import models
+from django.core.files.base import ContentFile
+from io import BytesIO
+from PIL import Image, ImageOps
 
 
 class Item(models.Model):
@@ -229,12 +234,6 @@ class UserNotification(models.Model):
 
     def __str__(self):
         return f"{self.user.username}: {self.title}"
-
-
-import time
-from io import BytesIO
-from django.core.files.base import ContentFile
-from PIL import Image, ImageOps
 
 
 class Profile(models.Model):

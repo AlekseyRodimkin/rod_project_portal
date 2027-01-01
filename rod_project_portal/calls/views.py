@@ -1,20 +1,24 @@
+import hmac
+import time
+import base64
+import hashlib
+import json
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import TemplateView
-from accounts.models import UserNotification
 from django.db.models import Q
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404, redirect
-from .models import Friendship, CallHistory, PushSubscription
 from django.contrib import messages
-import json
 from django.http import JsonResponse, FileResponse
 from django.views.decorators.http import require_POST
-import base64
-import hashlib
-import hmac
-import time
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
+
+from .models import Friendship, CallHistory, PushSubscription
+from accounts.models import UserNotification
+
+
 
 User = get_user_model()
 
