@@ -135,6 +135,7 @@ initial_data.json
 
 cert.pem
 key.pem
+*.old
 
 media/
 static/

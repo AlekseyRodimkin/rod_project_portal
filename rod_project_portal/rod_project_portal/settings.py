@@ -45,8 +45,11 @@ INSTALLED_APPS = [
     "django_ratelimit",
     "accounts.apps.AuthConfig",
     "youtube.apps.YoutubeConfig",
+    "api.apps.ApiConfig",
     "calls.apps.CallsConfig",
     "widget_tweaks",
+    "rest_framework",
+    "rest_framework.authtoken",
 ]
 
 MIDDLEWARE = [
@@ -175,3 +178,63 @@ TURN_HOST = os.getenv("TURN_HOST", "")
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_ROOT.mkdir(exist_ok=True)
+
+# REST_FRAMEWORK = {
+#     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+#     "PAGE_SIZE": 10,
+#     "DEFAULT_FILTER_BACKENDS": [
+#         "django_filters.rest_framework.DjangoFilterBackend",
+#     ],
+#     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+#     "DEFAULT_PERMISSION_CLASSES": [
+#         # "rest_framework.permissions.AllowAny",
+#         "rest_framework.permissions.IsAuthenticated",
+#     ],
+# }
+
+APP_LOG_LEVEL = os.getenv("APP_LOG_LEVEL", "INFO").upper()      # логи приложения
+SQL_LOG_LEVEL = os.getenv("SQL_LOG_LEVEL", "WARNING").upper()   # SQL-логи
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "filters": {
+        "require_debug_true": {
+            "()": "django.utils.log.RequireDebugTrue",
+        },
+    },
+    "formatters": {
+        "verbose": {
+            "format": "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        },
+    },
+    "handlers": {
+        "console": {
+            "level": "DEBUG",
+            "class": "logging.StreamHandler",
+            "formatter": "verbose",
+        },
+        "sql_console": {
+            "level": "DEBUG",
+            "filters": ["require_debug_true"],
+            "class": "logging.StreamHandler",
+            "formatter": "verbose",
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": APP_LOG_LEVEL,
+    },
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "django.db.backends": {
+            "handlers": ["sql_console"],
+            "level": SQL_LOG_LEVEL,
+            "propagate": False,
+        },
+    },
+}

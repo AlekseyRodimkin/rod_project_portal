@@ -20,6 +20,7 @@ urlpatterns = [
     path("portal/", include("calls.urls")),
     path('sw.js', service_worker),
     path('push/subscribe/', push_subscribe),
+    path("api/", include("api.urls")),
 ]
 
 if settings.DEBUG:

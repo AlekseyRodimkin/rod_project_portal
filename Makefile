@@ -27,3 +27,15 @@ dev_start:
 
 black:
 	poetry run black .
+
+dev_certs:
+	@HOST_NAME=$$(scutil --get LocalHostName); \
+	LAN_IP=$$(ipconfig getifaddr en0 || ipconfig getifaddr en1 || true); \
+	if [ -n "$$LAN_IP" ]; then \
+		mkcert -key-file key.pem -cert-file cert.pem "$$HOST_NAME.local" "$$LAN_IP" localhost 127.0.0.1; \
+	else \
+		mkcert -key-file key.pem -cert-file cert.pem "$$HOST_NAME.local" localhost 127.0.0.1; \
+	fi
+
+test:
+	python rod_project_portal/manage.py test rod_project_portal

@@ -1,8 +1,26 @@
+import uuid
+
+from django.db.models import Q
+from django.db.models.functions import Greatest, Least
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
-import uuid
-from django.db.models import Q
+
+
+class FriendshipQuerySet(models.QuerySet):
+    """
+    Фильтры для связей дружбы. Их можно объединять в цепочку:
+    Friendship.objects.for_user(user).accepted()
+    """
+
+    def for_user(self, user):
+        """Связи, где пользователь инициатор или получатель (в любом статусе)."""
+        return self.filter(Q(from_user=user) | Q(to_user=user))
+
+    def accepted(self):
+        """Только подтверждённые связи."""
+        return self.filter(status=Friendship.Status.ACCEPTED)
+
 
 class Friendship(models.Model):
     """Модель для управления списком друзей и заявками в друзья"""
@@ -35,19 +53,32 @@ class Friendship(models.Model):
         max_length=100, unique=True, blank=True, verbose_name="Комната для звонка"
     )
 
-    def save(self, *args, **kwargs):
-        if not self.room_name:
-            # Генерируем уникальное имя комнаты при создании связи
-            self.room_name = f"room_{uuid.uuid4().hex[:16]}"
-        super().save(*args, **kwargs)
+    objects = FriendshipQuerySet.as_manager()
 
     class Meta:
         unique_together = ("from_user", "to_user")
+        constraints = [
+            models.UniqueConstraint(
+                Least("from_user", "to_user"),
+                Greatest("from_user", "to_user"),
+                name="unique_friendship_pair",
+            )
+        ]
         verbose_name = "Дружба / Заявка"
         verbose_name_plural = "Список друзей и заявок"
 
     def __str__(self):
         return f"{self.from_user} -> {self.to_user} ({self.get_status_display()})"
+
+    def save(self, *args, **kwargs):
+        """При первом сохранении генерирует уникальное имя комнаты."""
+        if not self.room_name:
+            self.room_name = f"room_{uuid.uuid4().hex[:16]}"
+        super().save(*args, **kwargs)
+
+    def peer_of(self, user):
+        """Возвращает второго участника связи."""
+        return self.to_user if self.from_user_id == user.pk else self.from_user
 
 
 class CallHistory(models.Model):
@@ -86,11 +117,13 @@ class CallHistory(models.Model):
         default=CallStatus.COMPLETED,
         verbose_name="Статус звонка",
     )
+
     @classmethod
     def create_with_limit(cls, caller, callee, room_name, limit=10):
         """
-        Создаёт запись (по умолчанию «пропущен») и оставляет у каждого
-        участника только последние limit звонков
+        Создаёт запись (по умолчанию «пропущен») и удаляет старые звонки.
+        Запись удаляется, только если она не входит в последние limit звонков
+        ни у одного из двух участников.
         """
         call = cls.objects.create(
             caller=caller,
@@ -101,12 +134,21 @@ class CallHistory(models.Model):
         for user in (caller, callee):
             if user is None:
                 continue
-            user_calls = cls.objects.filter(Q(caller=user) | Q(callee=user))
-            keep_ids = list(
-                user_calls.order_by("-start_time").values_list("pk", flat=True)[:limit]
-            )
-            user_calls.exclude(pk__in=keep_ids).delete()
+            for old in list(cls._history(user.pk)[limit:]):
+                other_id = old.callee_id if old.caller_id == user.pk else old.caller_id
+                if other_id is not None:
+                    recent = cls._history(other_id)[:limit]
+                    if old.pk in [c.pk for c in recent]:
+                        continue
+                old.delete()
         return call
+
+    @classmethod
+    def _history(cls, user_id):
+        """Звонки пользователя, от новых к старым."""
+        return cls.objects.filter(
+            Q(caller_id=user_id) | Q(callee_id=user_id)
+        ).order_by("-start_time", "-pk")
 
     @property
     def formatted_time(self):
